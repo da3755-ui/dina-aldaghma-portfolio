@@ -1,0 +1,265 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: black;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+::selection {
+    background: #e3262e;
+    color: white;
+}
+
+a:focus-visible {
+    outline: 2px solid #e3262e;
+    outline-offset: 4px;
+}
+
+.film-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 5% 100px;
+}
+
+
+/* TOP BAR */
+
+.film-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #333;
+}
+
+.back-link {
+    color: white;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: #e3262e;
+}
+
+.site-name {
+    color: #aaa;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+}
+
+
+/* HERO */
+
+.film-hero {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-top: 50px;
+}
+
+.film-hero-poster {
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background-color: #171717;
+    border: 1px solid #333;
+}
+
+.film-hero-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.film-hero h1 {
+    color: #e3262e;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    line-height: 0.9;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+.film-meta {
+    margin-top: 24px;
+    color: #aaa;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 3px;
+}
+
+.film-cta {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 12px 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    border: 1px solid white;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.film-cta:hover {
+    background-color: #e3262e;
+    border-color: #e3262e;
+}
+
+
+/* DETAIL BOXES */
+
+.film-details {
+    display: grid;
+    gap: 30px;
+    margin-top: 70px;
+}
+
+.detail-box {
+    padding: 40px 44px;
+    background-color: #0d0d0d;
+    border: 1px solid #333;
+    border-left: 4px solid #e3262e;
+}
+
+.detail-box h2 {
+    margin-bottom: 24px;
+    color: #e3262e;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 2.4rem;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+.detail-box > p {
+    max-width: 760px;
+    color: #ccc;
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.7;
+}
+
+
+/* CAST & CREW */
+
+.crew-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 60px;
+}
+
+.crew-list > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 0;
+    border-bottom: 1px solid #222;
+}
+
+.crew-list dt {
+    color: #aaa;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.crew-list dd {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-align: right;
+}
+
+
+/* EQUIPMENT & PROGRAMS */
+
+.tool-columns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+}
+
+.tool-columns h3 {
+    margin-bottom: 16px;
+    color: #aaa;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+}
+
+.tags li {
+    padding: 8px 14px;
+    border: 1px solid #333;
+    color: white;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    transition: border-color 0.3s ease;
+}
+
+.tags li:hover {
+    border-color: #e3262e;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+    .film-hero {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .film-hero-poster {
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 700px) {
+    .film-page {
+        padding: 30px 20px 70px;
+    }
+
+    .detail-box {
+        padding: 30px 26px;
+    }
+
+    .detail-box h2 {
+        font-size: 2rem;
+    }
+
+    .detail-box > p {
+        font-size: 1.15rem;
+    }
+
+    .crew-list,
+    .tool-columns {
+        grid-template-columns: 1fr;
+    }
+}

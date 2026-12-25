@@ -15,6 +15,53 @@ body {
     overflow-x: hidden;
 }
 
+::selection {
+    background: #e3262e;
+    color: white;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #e3262e;
+    outline-offset: 4px;
+}
+
+
+/* HEADER */
+
+header {
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px 5%;
+    position: relative;
+}
+
+/* darkens the video slightly so the text stays readable,
+   and fades into the black page below */
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.45) 0%,
+        rgba(0, 0, 0, 0.15) 45%,
+        #000 100%
+    );
+    pointer-events: none;
+}
+
+.background-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
 
 h1 {
     position: absolute;
@@ -30,13 +77,6 @@ h1 {
 
 h1 span {
     color: #e3262e;
-}
-
-header {
-    width:100%;
-    min-height: 100vh;
-    padding: 30px 5%;
-    position: relative;
 }
 
 .header-label {
@@ -57,7 +97,7 @@ nav {
     right: 5%;
     display: flex;
     justify-content: flex-end;
-    gap: 20px;
+    gap: 35px;
     flex-wrap: wrap;
     z-index: 5;
 }
@@ -66,74 +106,70 @@ nav a {
     white-space: nowrap;
     color: white;
     text-decoration: none;
-    font-size: 0.85rem;
+    font-size: 1rem;
     font-weight: bold;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s ease, border-color 0.3s ease;
 }
 
-nav a:hover{
-    color:#e3262e
+nav a:hover {
+    color: #e3262e;
+    border-bottom-color: #e3262e;
 }
 
-section{
-    min-height:100vh;
-    padding:100px 5%;
+
+/* SECTIONS (shared) */
+
+section {
+    min-height: 100vh;
+    padding: 100px 5%;
     border-top: 1px solid #333;
 }
 
-section h2{
+section h2 {
     font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
     font-size: 6rem;
+    line-height: 1;
     text-transform: uppercase;
+    color: #e3262e;
+    margin-bottom: 20px;
 }
 
-@media (max-width:700px){
-    header{
-        padding: 25px 5%;
-    }
-
-    h1{
-        margin-top:200px;
-        font-size: 16vw;
-    }
-
-    nav{
-        position: relative;
-        top:auto;
-        right: auto;
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-    nav a{
-        font-size: 0.8rem;
-    }
-    section{
-        padding: 70px 5%;
-    }
-}
-
-
-/* FILMS SECTION */
-
-.project-description {
-    max-width: 600px;
-    margin-top: 20px;
-    font-size: 1.5rem;
-    line-height: 1.7;
-    color: #aaa;
-}
-
-
-/* FILMS SECTION */
-
-#films {
+#films,
+#comic,
+#games {
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
 
+
+/* ABOUT */
+
+#about {
+    min-height: 60vh;
+}
+
+#about h2 {
+    margin-bottom: 40px;
+}
+
+.about-content {
+    max-width: 650px;
+}
+
+.about-content p {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: white;
+}
+
+
+/* FILMS */
+
 #films h2 {
-    color: #e3262e;
     margin-bottom: 35px;
 }
 
@@ -154,6 +190,11 @@ section h2{
     background-color: #171717;
     border: 1px solid #333;
     text-decoration: none;
+    transition: border-color 0.3s ease;
+}
+
+.film-poster:hover {
+    border-color: #e3262e;
 }
 
 .film-poster img {
@@ -167,6 +208,14 @@ section h2{
 .film-poster:hover img {
     transform: scale(1.05);
     opacity: 0.65;
+}
+
+.film-poster img[alt="Loanshark"] {
+    object-position: 80% center;
+}
+
+.film-poster img[alt="Juha's Nail"] {
+    object-position: 60% center;
 }
 
 .poster-title {
@@ -189,162 +238,122 @@ section h2{
     opacity: 1;
 }
 
-/* TABLET */
 
-@media (max-width: 1000px) {
-    .film-gallery {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-    }
+/* COMIC + GAMES: image and info box side by side */
+
+.project-layout {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    margin-top: 30px;
 }
 
-/* MOBILE */
-
-@media (max-width: 600px) {
-    .film-gallery {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-    }
-
-    .poster-title {
-        font-size: 1rem;
-        opacity: 1;
-    }
+.comic-area,
+.sound-container {
+    margin-top: 20px;
+    flex-shrink: 0;
 }
 
-
-.comic-area {
-    margin-top: 50px;
-}
-
-.comic-area img {
-    width: 300px;
+.comic-area img,
+.sound-container img {
+    width: 350px;
     height: auto;
     display: block;
     object-fit: cover;
+    border: 1px solid #333;
+    transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
-.sound-container {
-    margin-top: 50px;
-}
-
-.sound-container img {
-    width: 300px;
-    height: auto;
-    display: block;
-    object-fit: cover;
-}
-
-
-#about h2 {
-    color: #e3262e;
-    margin-bottom: 40px;
-}
-
-.about-content {
-    max-width: 650px;
-}
-
-.about-content p {
-    font-size: 1.4rem;
-    line-height: 1.6;
-    color: white;
-}
-
-#films {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-#films h2 {
-    color: #e3262e;
-    margin-bottom: 20px;
-}
-
-.film-area {
-    margin-top: 20px;}
-
-#comic {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-#comic h2 {
-    color: #e3262e;
-    margin-bottom: 20px;
-}
-
-.comic-area {
-    margin-top: 20px;
-}
-
-.comic-area img {
-    transition: transform 0.3s ease;
-}
-
-.comic-area img:hover {
-    transform: scale(1.03);
-}
-
-#sound {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-#sound h2 {
-    color: #e3262e;
-    margin-bottom: 20px;
-}
-
-.sound-container {
-    margin-top: 20px;
-}
-
-.sound-container img {
-    transition: transform 0.3s ease;
-}
-
+.comic-area img:hover,
 .sound-container img:hover {
     transform: scale(1.03);
+    border-color: #e3262e;
 }
 
+/* the box that holds each project description */
 
-nav {
-    position: absolute;
-    top: 35px;
-    right: 5%;
-    display: flex;
-    gap: 35px;
+.info-box {
+    max-width: 560px;
+    margin-top: 20px;
+    padding: 40px 44px;
+    background-color: #0d0d0d;
+    border: 1px solid #333;
+    border-left: 4px solid #e3262e;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
 }
 
-nav a {
+.info-box:hover {
+    border-color: #e3262e;
+    background-color: #131313;
+}
+
+.box-label {
+    display: block;
+    margin-bottom: 20px;
+    color: #e3262e;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.info-box p {
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.7;
+    letter-spacing: 0.2px;
+    color: #ccc;
+}
+
+.info-box p.box-role {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: white;
+}
+
+.box-role span {
+    margin-right: 10px;
+    color: #e3262e;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+}
+
+.box-link {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 20px;
     color: white;
     text-decoration: none;
-    font-size: 1rem;
+    font-size: 0.8rem;
     font-weight: bold;
     letter-spacing: 2px;
-    transition: color 0.3s ease;
+    border: 1px solid white;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-nav a:hover {
-    color: #e3262e;
+.box-link:hover {
+    background-color: #e3262e;
+    border-color: #e3262e;
 }
+
+
+/* MUSIC BUTTON */
 
 #music-toggle {
     position: fixed;
     bottom: 40px;
     right: 5%;
-}
-
-
-#music-toggle {
-    background-color: transparent;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.6);
     color: white;
     border: 1px solid white;
     padding: 12px 20px;
+    font-family: 'DM Sans', sans-serif;
     font-size: 0.8rem;
     font-weight: bold;
     letter-spacing: 2px;
@@ -357,44 +366,33 @@ nav a:hover {
     border-color: #e3262e;
 }
 
-#about {
-    min-height: 60vh;
-}
 
-.background-video {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    z-index: 0;
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .film-gallery {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
 }
 
 
-.project-layout {
-    display: flex;
-    align-items: center;
-    gap: 60px;
-    margin-top: 30px;
-}
-
-.project-description {
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 600;
-    letter-spacing: 0.2px;
-}
-
-.comic-area img,
-.sound-container img {
-    width: 350px;
-    height: auto;
-    display: block;
-    object-fit: cover;
-}
+/* SMALL SCREENS */
 
 @media (max-width: 700px) {
+    header {
+        padding: 25px 5%;
+    }
+
+    h1 {
+        margin-top: 200px;
+        font-size: 16vw;
+    }
+
+    section {
+        padding: 70px 5%;
+    }
+
     .project-layout {
         flex-direction: column;
         align-items: flex-start;
@@ -406,11 +404,21 @@ nav a:hover {
         width: 100%;
         max-width: 350px;
     }
+
+    .info-box {
+        max-width: 100%;
+        padding: 30px 26px;
+    }
+
+    .info-box p {
+        font-size: 1.15rem;
+    }
 }
 
 
-@media (max-width: 600px) {
+/* MOBILE */
 
+@media (max-width: 600px) {
     header {
         min-height: 100vh;
         padding: 20px;
@@ -421,10 +429,13 @@ nav a:hover {
         margin-top: 180px;
     }
 
+    /* relative (not static) so it sits above the video and stays clickable */
     nav {
-        position: static;
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
         margin-top: 20px;
-        flex-wrap: wrap;
         gap: 15px;
     }
 
@@ -440,23 +451,18 @@ nav a:hover {
         font-size: 3rem;
     }
 
-    .film-area {
-        gap: 20px;
+    .film-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
     }
 
-    .film-area a {
-        width: 150px;
-    }
-
-    .film-area img {
-        width: 100%;
-        height: 220px;
+    .poster-title {
+        font-size: 1rem;
+        opacity: 1;
     }
 
     .comic-area img,
     .sound-container img {
-        width: 100%;
         max-width: 300px;
     }
-
 }
