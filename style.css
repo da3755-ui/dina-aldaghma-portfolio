@@ -138,11 +138,15 @@ section h2 {
 }
 
 #films,
-#comic,
-#games {
+#code {
     display: flex;
     flex-direction: column;
     justify-content: center;
+}
+
+#films h2,
+#code h2 {
+    margin-bottom: 35px;
 }
 
 
@@ -167,11 +171,7 @@ section h2 {
 }
 
 
-/* FILMS */
-
-#films h2 {
-    margin-bottom: 35px;
-}
+/* FILMS + CREATIVE CODE (same poster grid) */
 
 .film-gallery {
     display: grid;
@@ -218,6 +218,11 @@ section h2 {
     object-position: 60% center;
 }
 
+/* wide cover cropped into a tall tile: change the % to slide the crop left/right */
+.film-poster img[alt="Murder at Hollow Street"] {
+    object-position: 50% center;
+}
+
 .poster-title {
     position: absolute;
     bottom: 0;
@@ -236,109 +241,6 @@ section h2 {
 
 .film-poster:hover .poster-title {
     opacity: 1;
-}
-
-
-/* COMIC + GAMES: image and info box side by side */
-
-.project-layout {
-    display: flex;
-    align-items: center;
-    gap: 60px;
-    margin-top: 30px;
-}
-
-.comic-area,
-.sound-container {
-    margin-top: 20px;
-    flex-shrink: 0;
-}
-
-.comic-area img,
-.sound-container img {
-    width: 350px;
-    height: auto;
-    display: block;
-    object-fit: cover;
-    border: 1px solid #333;
-    transition: transform 0.3s ease, border-color 0.3s ease;
-}
-
-.comic-area img:hover,
-.sound-container img:hover {
-    transform: scale(1.03);
-    border-color: #e3262e;
-}
-
-/* the box that holds each project description */
-
-.info-box {
-    max-width: 560px;
-    margin-top: 20px;
-    padding: 40px 44px;
-    background-color: #0d0d0d;
-    border: 1px solid #333;
-    border-left: 4px solid #e3262e;
-    transition: border-color 0.3s ease, background-color 0.3s ease;
-}
-
-.info-box:hover {
-    border-color: #e3262e;
-    background-color: #131313;
-}
-
-.box-label {
-    display: block;
-    margin-bottom: 20px;
-    color: #e3262e;
-    font-family: 'Oswald', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 3px;
-}
-
-.info-box p {
-    font-size: 1.3rem;
-    font-weight: 500;
-    line-height: 1.7;
-    letter-spacing: 0.2px;
-    color: #ccc;
-}
-
-.info-box p.box-role {
-    margin-top: 26px;
-    padding-top: 20px;
-    border-top: 1px solid #333;
-    font-family: 'Oswald', sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 2px;
-    color: white;
-}
-
-.box-role span {
-    margin-right: 10px;
-    color: #e3262e;
-    font-size: 0.8rem;
-    letter-spacing: 3px;
-}
-
-.box-link {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 12px 20px;
-    color: white;
-    text-decoration: none;
-    font-size: 0.8rem;
-    font-weight: bold;
-    letter-spacing: 2px;
-    border: 1px solid white;
-    transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.box-link:hover {
-    background-color: #e3262e;
-    border-color: #e3262e;
 }
 
 
@@ -392,27 +294,6 @@ section h2 {
     section {
         padding: 70px 5%;
     }
-
-    .project-layout {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 25px;
-    }
-
-    .comic-area img,
-    .sound-container img {
-        width: 100%;
-        max-width: 350px;
-    }
-
-    .info-box {
-        max-width: 100%;
-        padding: 30px 26px;
-    }
-
-    .info-box p {
-        font-size: 1.15rem;
-    }
 }
 
 
@@ -460,9 +341,46 @@ section h2 {
         font-size: 1rem;
         opacity: 1;
     }
+}
 
-    .comic-area img,
-    .sound-container img {
-        max-width: 300px;
+
+
+/* CONTACT TAB */
+
+.contact-tab {
+    position: fixed;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%) rotate(180deg);
+    z-index: 10;
+    writing-mode: vertical-rl;
+    padding: 24px 12px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    border: 1px solid white;
+    border-right: none;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.contact-tab:hover {
+    background-color: #e3262e;
+    border-color: #e3262e;
+}
+
+/* on narrower screens the tab becomes a button at the bottom left */
+@media (max-width: 900px) {
+    .contact-tab {
+        top: auto;
+        bottom: 40px;
+        left: 5%;
+        transform: none;
+        writing-mode: horizontal-tb;
+        padding: 12px 20px;
+        letter-spacing: 2px;
+        border: 1px solid white;
     }
 }
